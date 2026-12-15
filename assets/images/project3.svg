@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#101010"/>
+  <g fill="#202020" stroke="#777">
+    <rect x="100" y="100" width="215" height="400" rx="14"/>
+    <rect x="342" y="100" width="215" height="400" rx="14"/>
+    <rect x="584" y="100" width="215" height="400" rx="14"/>
+  </g>
+  <g fill="#aaa" font-family="Arial" font-size="44" text-anchor="middle">
+    <text x="208" y="258">{ }</text>
+    <text x="450" y="258">Py</text>
+    <text x="692" y="258">Java</text>
+  </g>
+  <g fill="#777">
+    <rect x="130" y="320" width="155" height="10" rx="5"/><rect x="372" y="320" width="155" height="10" rx="5"/><rect x="614" y="320" width="155" height="10" rx="5"/>
+    <rect x="130" y="350" width="120" height="10" rx="5"/><rect x="372" y="350" width="135" height="10" rx="5"/><rect x="614" y="350" width="125" height="10" rx="5"/>
+  </g>
+  <text x="450" y="535" fill="#777" font-family="Arial" font-size="20" text-anchor="middle">MINI PROGRAMMING PROJECTS</text>
+</svg>

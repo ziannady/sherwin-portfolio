@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#262626"/><stop offset="1" stop-color="#090909"/></linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#g)"/>
+  <g fill="none" stroke="#aaa" opacity=".45">
+    <rect x="130" y="100" width="640" height="400" rx="18"/>
+    <path d="M130 165h640M130 165l90-65h460l90 65"/>
+  </g>
+  <rect x="178" y="210" width="250" height="220" rx="10" fill="#111" stroke="#777"/>
+  <rect x="460" y="210" width="260" height="80" rx="8" fill="#d8d8d8"/>
+  <rect x="460" y="310" width="260" height="120" rx="8" fill="#181818" stroke="#777"/>
+  <g fill="#777"><rect x="205" y="240" width="110" height="12" rx="6"/><rect x="205" y="270" width="170" height="12" rx="6"/><rect x="205" y="300" width="140" height="12" rx="6"/></g>
+  <text x="450" y="370" fill="#777" font-family="Arial" font-size="22" text-anchor="middle">BANKING SYSTEM</text>
+</svg>
