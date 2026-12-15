@@ -176,9 +176,3 @@ document.querySelectorAll(".project-modal").forEach((modal) => {
     if (event.target === modal) modal.close();
   });
 });
-
-document.querySelector("#download-cv").addEventListener("click", (event) => {
-  event.preventDefault();
-  formStatus.textContent = "CV download is ready to connect when your CV file is available.";
-  document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
-});
