@@ -367,3 +367,82 @@ document.querySelectorAll(".project-modal").forEach((modal) => {
     if (event.target === modal) modal.close();
   });
 });
+
+const portfolioDemo = document.querySelector(".portfolio-demo");
+
+if (portfolioDemo) {
+  const portfolioPanels = portfolioDemo.querySelectorAll("[data-portfolio-panel]");
+  const portfolioSectionButtons = portfolioDemo.querySelectorAll("[data-portfolio-section]");
+
+  portfolioSectionButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedSection = button.dataset.portfolioSection;
+      portfolioSectionButtons.forEach((sectionButton) => {
+        sectionButton.setAttribute("aria-pressed", String(sectionButton === button));
+      });
+      portfolioPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.portfolioPanel !== selectedSection;
+      });
+    });
+  });
+
+  const portfolioThemeButton = portfolioDemo.querySelector(".portfolio-theme-button");
+  portfolioThemeButton.addEventListener("click", () => {
+    const isLight = portfolioDemo.classList.toggle("is-light");
+    portfolioThemeButton.textContent = isLight ? "Dark mode" : "Light mode";
+    portfolioThemeButton.setAttribute("aria-pressed", String(isLight));
+  });
+}
+
+const miniCalculator = document.querySelector("#mini-calculator");
+const calculatorResult = document.querySelector("#calculator-result");
+
+miniCalculator.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(miniCalculator);
+  const firstNumber = Number(formData.get("firstNumber"));
+  const secondNumber = Number(formData.get("secondNumber"));
+  const operation = formData.get("operation");
+
+  if (!Number.isFinite(firstNumber) || !Number.isFinite(secondNumber)) {
+    calculatorResult.textContent = "Please enter valid numbers.";
+    return;
+  }
+
+  if (operation === "divide" && secondNumber === 0) {
+    calculatorResult.textContent = "Cannot divide by zero. Try another number.";
+    return;
+  }
+
+  const operations = {
+    add: firstNumber + secondNumber,
+    subtract: firstNumber - secondNumber,
+    multiply: firstNumber * secondNumber,
+    divide: firstNumber / secondNumber
+  };
+  const result = operations[operation];
+  calculatorResult.textContent = `Result: ${Number(result.toPrecision(10))}`;
+});
+
+const bankingBalance = document.querySelector("#banking-balance");
+const bankingMessage = document.querySelector("#banking-message");
+let demoBalance = 10000;
+
+document.querySelectorAll("[data-banking-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.bankingAction === "deposit") {
+      demoBalance += 500;
+      bankingMessage.textContent = "Success! ₱500.00 was deposited.";
+    } else if (demoBalance >= 500) {
+      demoBalance -= 500;
+      bankingMessage.textContent = "Success! ₱500.00 was withdrawn.";
+    } else {
+      bankingMessage.textContent = "Insufficient balance for this withdrawal.";
+    }
+
+    bankingBalance.textContent = `₱${demoBalance.toLocaleString("en-PH", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })}`;
+  });
+});

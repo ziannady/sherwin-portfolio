@@ -205,6 +205,10 @@
               <h3>Banking System</h3>
               <p>A simple banking application developed using Python and Tkinter, featuring basic banking operations and database integration.</p>
               <div class="tech-tags"><span>Python</span><span>Tkinter</span><span>SQLite</span></div>
+              <ul class="project-highlights" aria-label="Banking System highlights">
+                <li>Account management</li>
+                <li>Secure data storage</li>
+              </ul>
               <a class="project-link" href="#project-modal-1" data-project-modal="project-modal-1">View Project <span>↗</span></a>
             </div>
           </article>
@@ -220,6 +224,10 @@
               <h3>Personal Portfolio</h3>
               <p>A personal portfolio website designed to showcase my skills, projects, and background as an aspiring web developer.</p>
               <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <ul class="project-highlights" aria-label="Personal Portfolio highlights">
+                <li>Responsive layout</li>
+                <li>Dark and light themes</li>
+              </ul>
               <a class="project-link" href="#project-modal-2" data-project-modal="project-modal-2">View Project <span>↗</span></a>
             </div>
           </article>
@@ -235,6 +243,10 @@
               <h3>Mini Projects</h3>
               <p>A collection of small programming activities and applications created while learning different programming concepts.</p>
               <div class="tech-tags"><span>Java</span><span>Python</span></div>
+              <ul class="project-highlights" aria-label="Mini Projects highlights">
+                <li>Programming exercises</li>
+                <li>Console applications</li>
+              </ul>
               <a class="project-link" href="#project-modal-3" data-project-modal="project-modal-3">View Project <span>↗</span></a>
             </div>
           </article>
@@ -340,19 +352,161 @@
     <button class="modal-close" type="button" aria-label="Close project details">×</button>
     <p class="project-type">Desktop Application</p>
     <h3>Banking System</h3>
-    <p>A Python and Tkinter banking application with SQLite-backed data and core account operations.</p>
+    <p>A simple desktop banking application built with Python and Tkinter. It demonstrates account management and basic banking transactions.</p>
+
+    <div class="banking-demo" aria-label="Simple banking system preview">
+      <div class="banking-demo-header">
+        <div>
+          <small>Welcome back</small>
+          <strong>My Account</strong>
+        </div>
+        <span class="banking-status">Active</span>
+      </div>
+
+      <div class="account-summary">
+        <small>Account Balance</small>
+        <strong id="banking-balance">₱10,000.00</strong>
+        <span>Account No. 2024-001</span>
+      </div>
+
+      <div class="banking-actions" aria-label="Banking actions">
+        <button type="button" data-banking-action="deposit">Deposit</button>
+        <button type="button" data-banking-action="withdraw">Withdraw</button>
+      </div>
+
+      <p class="banking-message" id="banking-message" role="status" aria-live="polite">
+        Choose an action to try the demo.
+      </p>
+    </div>
+
+    <div class="project-modal-details">
+      <div>
+        <h4>Key Features</h4>
+        <ul class="modal-feature-list">
+          <li>Create and manage customer accounts</li>
+          <li>Deposit and withdraw money</li>
+          <li>Display updated account balance</li>
+          <li>Store account records using SQLite</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technologies</h4>
+        <div class="tech-tags modal-tech-tags">
+          <span>Python</span>
+          <span>Tkinter</span>
+          <span>SQLite</span>
+        </div>
+      </div>
+    </div>
   </dialog>
   <dialog class="project-modal" id="project-modal-2">
     <button class="modal-close" type="button" aria-label="Close project details">×</button>
     <p class="project-type">Web Development</p>
     <h3>Personal Portfolio</h3>
     <p>A responsive monochrome portfolio with theme switching, smooth navigation, and accessible interactions.</p>
+
+    <div class="portfolio-demo" aria-label="Interactive personal portfolio preview">
+      <header class="portfolio-demo-header">
+        <strong>SC<span>.</span></strong>
+        <nav class="portfolio-demo-nav" aria-label="Preview sections">
+          <button type="button" data-portfolio-section="home" aria-pressed="true">Home</button>
+          <button type="button" data-portfolio-section="about" aria-pressed="false">About</button>
+          <button type="button" data-portfolio-section="work" aria-pressed="false">Work</button>
+        </nav>
+        <button class="portfolio-theme-button" type="button" aria-pressed="false">Light mode</button>
+      </header>
+      <div class="portfolio-demo-content">
+        <section data-portfolio-panel="home">
+          <small>ASPIRING WEB DEVELOPER</small>
+          <h4>Hi, I'm <span>Sherwin.</span></h4>
+          <p>I build clean, useful experiences for the web.</p>
+          <span class="portfolio-demo-cta">Explore my work ↓</span>
+        </section>
+        <section data-portfolio-panel="about" hidden>
+          <small>A LITTLE ABOUT ME</small>
+          <h4>Learning by building.</h4>
+          <p>I'm a BSIT student growing my skills in web development and programming.</p>
+        </section>
+        <section data-portfolio-panel="work" hidden>
+          <small>SELECTED WORK</small>
+          <h4>Projects that help me grow.</h4>
+          <p>Banking System <span>·</span> Portfolio Website <span>·</span> Mini Projects</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="project-modal-details">
+      <div>
+        <h4>Key Features</h4>
+        <ul class="modal-feature-list">
+          <li>Responsive layout for desktop and mobile</li>
+          <li>Dark and light theme switching</li>
+          <li>Sections for profile, skills, projects, and contact</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technologies</h4>
+        <div class="tech-tags modal-tech-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+    </div>
   </dialog>
   <dialog class="project-modal" id="project-modal-3">
     <button class="modal-close" type="button" aria-label="Close project details">×</button>
     <p class="project-type">Programming Collection</p>
     <h3>Mini Programming Projects</h3>
-    <p>A growing collection of Java and Python exercises covering practical programming concepts.</p>
+    <p>A collection of small Java and Python exercises. Try this mini calculator as a sample console-app idea.</p>
+
+    <div class="mini-project-demo">
+      <div class="mini-project-demo-heading">
+        <span class="mini-project-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>mini_calculator.py</span>
+      </div>
+      <form class="mini-calculator" id="mini-calculator">
+        <label>
+          First number
+          <input type="number" name="firstNumber" step="any" placeholder="e.g. 12" required>
+        </label>
+        <label>
+          Operation
+          <select name="operation" aria-label="Choose a math operation">
+            <option value="add">Add (+)</option>
+            <option value="subtract">Subtract (−)</option>
+            <option value="multiply">Multiply (×)</option>
+            <option value="divide">Divide (÷)</option>
+          </select>
+        </label>
+        <label>
+          Second number
+          <input type="number" name="secondNumber" step="any" placeholder="e.g. 4" required>
+        </label>
+        <button type="submit">Calculate</button>
+      </form>
+      <p class="calculator-result" id="calculator-result" role="status" aria-live="polite">
+        Enter two numbers to try the calculator.
+      </p>
+    </div>
+
+    <div class="project-modal-details">
+      <div>
+        <h4>What these projects practice</h4>
+        <ul class="modal-feature-list">
+          <li>Conditions and arithmetic operations</li>
+          <li>Input validation and error handling</li>
+          <li>Breaking a problem into small steps</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Languages</h4>
+        <div class="tech-tags modal-tech-tags">
+          <span>Python</span>
+          <span>Java</span>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <script src="script.js"></script>

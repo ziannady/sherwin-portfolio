@@ -693,6 +693,24 @@ main, .footer {
 .project-content > p:not(.project-type) { min-height: 72px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .tech-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
 .tech-tags span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 30px; color: var(--muted); font-size: 10px; }
+.project-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: -4px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.project-highlights li {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.project-highlights li::before {
+  content: "•";
+  margin-right: 7px;
+  color: var(--project-accent);
+}
 .project-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line-strong); font-size: 13px; font-weight: 700; }
 .project-link span { transition: transform 0.25s ease; }
 .project-link:hover span { transform: translate(3px, -3px); }
@@ -756,6 +774,8 @@ main, .footer {
 
 .project-modal {
   width: min(460px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--surface);
@@ -763,9 +783,275 @@ main, .footer {
   box-shadow: var(--shadow);
   padding: 38px;
 }
+html[data-custom-cursor="true"] .project-modal[open],
+html[data-custom-cursor="true"] .project-modal[open] * {
+  cursor: auto !important;
+}
 .project-modal::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px); }
 .project-modal h3 { margin: 6px 0 12px; font-family: "Manrope", sans-serif; font-size: 28px; }
 .project-modal p:last-child { color: var(--muted); line-height: 1.7; }
+.project-modal#project-modal-1 {
+  width: min(760px, calc(100% - 32px));
+}
+.project-modal#project-modal-2,
+.project-modal#project-modal-3 {
+  width: min(760px, calc(100% - 32px));
+}
+.banking-demo {
+  margin: 22px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  overflow: hidden;
+}
+.banking-demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.banking-demo-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.banking-demo-header small,
+.account-summary small,
+.account-summary span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.banking-status {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.account-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.account-summary strong {
+  margin: 2px 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 5vw, 38px);
+}
+.banking-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 18px;
+}
+.banking-actions button {
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.banking-actions button:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+.banking-message {
+  min-height: 16px;
+  margin: 12px 18px 16px !important;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4 !important;
+}
+.portfolio-demo {
+  --portfolio-bg: #10131a;
+  --portfolio-surface: #191e28;
+  --portfolio-text: #f5f6f8;
+  --portfolio-muted: #aab1bf;
+  margin: 22px 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.portfolio-demo.is-light {
+  --portfolio-bg: #f4f5f7;
+  --portfolio-surface: #ffffff;
+  --portfolio-text: #17191f;
+  --portfolio-muted: #646b78;
+}
+.portfolio-demo-header {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.portfolio-demo-header > strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+}
+.portfolio-demo-header > strong span { color: var(--portfolio-muted); }
+.portfolio-demo-nav { display: flex; align-items: center; gap: 6px; }
+.portfolio-demo-nav button,
+.portfolio-theme-button {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 7px 9px;
+  background: transparent;
+  color: var(--portfolio-muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+.portfolio-demo-nav button[aria-pressed="true"],
+.portfolio-demo-nav button:hover,
+.portfolio-theme-button:hover {
+  border-color: var(--line);
+  color: var(--portfolio-text);
+}
+.portfolio-demo-content {
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  padding: 28px clamp(20px, 6vw, 58px);
+  background: radial-gradient(ellipse at 85% 50%, var(--portfolio-surface), transparent 62%);
+}
+.portfolio-demo-content section { max-width: 470px; }
+.portfolio-demo-content small {
+  color: var(--portfolio-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.portfolio-demo-content h4 {
+  margin: 10px 0 7px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(24px, 5vw, 36px);
+}
+.portfolio-demo-content h4 span { color: var(--portfolio-muted); }
+.portfolio-demo-content p {
+  margin: 0;
+  color: var(--portfolio-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.portfolio-demo-content p span { padding-inline: 5px; }
+.portfolio-demo-cta {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--portfolio-text);
+  font-size: 10px;
+}
+.mini-project-demo {
+  margin: 22px 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+}
+.mini-project-demo-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 11px;
+}
+.mini-project-terminal-dots { display: flex; gap: 4px; }
+.mini-project-terminal-dots i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+.mini-calculator {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 10px;
+  padding: 18px;
+}
+.mini-calculator label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.mini-calculator input,
+.mini-calculator select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+.mini-calculator input:focus,
+.mini-calculator select:focus { border-color: var(--line-strong); }
+.mini-calculator > button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.calculator-result {
+  min-height: 18px;
+  margin: 0 18px 16px !important;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5 !important;
+}
+.project-modal-details {
+  display: grid;
+  grid-template-columns: 1.45fr 0.55fr;
+  gap: 18px;
+}
+.project-modal-details h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.modal-feature-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 16px 16px 16px 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.modal-feature-list li::marker { color: var(--text); }
 .modal-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); cursor: pointer; }
 
 .reveal {
@@ -846,6 +1132,7 @@ main, .footer {
 @media (max-width: 520px) {
   :root { --section-padding: 64px; }
   .container { width: calc(100% - 28px); }
+  .hero h1 strong { font-size: 0.78em; white-space: nowrap; }
   .hero-actions { flex-direction: column; }
   .button { width: 100%; }
   .social-row { margin-top: 28px; }
@@ -857,11 +1144,35 @@ main, .footer {
   .about-image-frame img { height: 380px; }
   .experience-badge { width: 102px; height: 102px; }
   .info-grid { grid-template-columns: 1fr; }
-  .skills-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .skill-card { min-height: 82px; padding: 12px; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .skill-card {
+    min-width: 0;
+    min-height: 82px;
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 10px;
+  }
   .skill-icon { width: 42px; height: 42px; margin: 0; }
+  .skill-card h3 { font-size: 15px; }
+  .skill-card p { font-size: 11px; overflow-wrap: anywhere; }
   .contact-details { grid-template-columns: 1fr; }
   .contact-form { padding: 22px 18px; }
+  .project-modal { padding: 28px 18px 20px; }
+  .project-modal#project-modal-1 { width: calc(100% - 28px); }
+  .project-modal#project-modal-2,
+  .project-modal#project-modal-3 { width: calc(100% - 28px); }
+  .banking-demo-header { padding: 14px; }
+  .account-summary { margin: 14px; padding: 18px 14px; }
+  .banking-actions { padding: 0 14px; }
+  .banking-message { margin-inline: 14px !important; }
+  .portfolio-demo-header { flex-wrap: wrap; padding: 10px 12px; }
+  .portfolio-demo-nav { order: 3; width: 100%; justify-content: center; }
+  .portfolio-theme-button { margin-left: auto; }
+  .portfolio-demo-content { min-height: 190px; }
+  .mini-calculator { grid-template-columns: 1fr 1fr; }
+  .mini-calculator > button { grid-column: 1 / -1; }
+  .project-modal-details { grid-template-columns: 1fr; }
+  .modal-feature-list { padding: 14px 14px 14px 32px; }
   .footer-grid { grid-template-columns: 1fr; padding: 24px 0; }
   .footer-right { justify-content: space-between; }
 }
