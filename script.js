@@ -9,6 +9,169 @@ const backToTop = document.querySelector(".back-to-top");
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+if (finePointer.matches) {
+  const customCursor = document.createElement("div");
+  customCursor.className = "custom-cursor";
+  customCursor.setAttribute("aria-hidden", "true");
+  customCursor.innerHTML = '<span class="custom-cursor-dot"></span><span class="custom-cursor-ring"></span>';
+  document.body.append(customCursor);
+  root.dataset.customCursor = "true";
+
+  document.addEventListener("pointermove", (event) => {
+    customCursor.style.setProperty("--cursor-x", `${event.clientX}px`);
+    customCursor.style.setProperty("--cursor-y", `${event.clientY}px`);
+    customCursor.classList.add("visible");
+
+    const target = event.target;
+    const isInteractive = target instanceof Element &&
+      target.closest("a, button, input, textarea, select, [role='button']");
+    customCursor.classList.toggle("interactive", Boolean(isInteractive));
+  });
+
+  document.addEventListener("pointerdown", () => customCursor.classList.add("pressed"));
+  document.addEventListener("pointerup", () => customCursor.classList.remove("pressed"));
+  window.addEventListener("blur", () => customCursor.classList.remove("visible", "pressed"));
+  window.addEventListener("mouseout", (event) => {
+    if (!event.relatedTarget) customCursor.classList.remove("visible", "pressed");
+  });
+}
+
+const particleCanvas = document.querySelector(".nano-particles");
+
+if (particleCanvas) {
+  const particleContext = particleCanvas.getContext("2d");
+
+  if (particleContext) {
+    let particles = [];
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+    let animationFrame = 0;
+
+    const drawParticles = () => {
+      particleContext.clearRect(0, 0, canvasWidth, canvasHeight);
+      const shouldMove = !document.hidden;
+
+      particles.forEach((particle) => {
+        if (shouldMove) {
+          particle.x += particle.speedX;
+          particle.y += particle.speedY;
+
+          if (particle.x < -particle.radius) particle.x = canvasWidth + particle.radius;
+          if (particle.x > canvasWidth + particle.radius) particle.x = -particle.radius;
+          if (particle.y < -particle.radius) particle.y = canvasHeight + particle.radius;
+          if (particle.y > canvasHeight + particle.radius) particle.y = -particle.radius;
+        }
+      });
+
+      const bondDistance = Math.max(92, Math.min(140, canvasWidth * 0.12));
+      const bonds = new Map();
+
+      particles.forEach((particle, index) => {
+        const neighbors = particles
+          .map((other, otherIndex) => ({
+            otherIndex,
+            distance: Math.hypot(other.x - particle.x, other.y - particle.y)
+          }))
+          .filter((neighbor) => neighbor.otherIndex !== index && neighbor.distance < bondDistance)
+          .sort((first, second) => first.distance - second.distance)
+          .slice(0, 3);
+
+        neighbors.forEach(({ otherIndex }) => {
+          const firstIndex = Math.min(index, otherIndex);
+          const secondIndex = Math.max(index, otherIndex);
+          bonds.set(`${firstIndex}-${secondIndex}`, [particles[firstIndex], particles[secondIndex]]);
+        });
+      });
+
+      particleContext.lineCap = "round";
+      bonds.forEach(([first, second]) => {
+        const bondGradient = particleContext.createLinearGradient(first.x, first.y, second.x, second.y);
+        bondGradient.addColorStop(0, "rgba(80, 84, 92, 0.82)");
+        bondGradient.addColorStop(0.5, "rgba(196, 201, 210, 0.72)");
+        bondGradient.addColorStop(1, "rgba(62, 66, 74, 0.82)");
+        particleContext.beginPath();
+        particleContext.moveTo(first.x, first.y);
+        particleContext.lineTo(second.x, second.y);
+        particleContext.strokeStyle = bondGradient;
+        particleContext.lineWidth = Math.max(2, Math.min(first.radius, second.radius) * 0.48);
+        particleContext.stroke();
+      });
+
+      particles.forEach((particle) => {
+        const sphereGradient = particleContext.createRadialGradient(
+          particle.x - particle.radius * 0.38,
+          particle.y - particle.radius * 0.42,
+          particle.radius * 0.03,
+          particle.x,
+          particle.y,
+          particle.radius
+        );
+        sphereGradient.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+        sphereGradient.addColorStop(0.12, "rgba(207, 211, 218, 0.96)");
+        sphereGradient.addColorStop(0.34, "rgba(91, 96, 106, 0.98)");
+        sphereGradient.addColorStop(0.72, "rgba(22, 25, 31, 1)");
+        sphereGradient.addColorStop(1, "rgba(2, 3, 6, 1)");
+        particleContext.beginPath();
+        particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        particleContext.fillStyle = sphereGradient;
+        particleContext.shadowColor = "rgba(0, 0, 0, 0.55)";
+        particleContext.shadowBlur = particle.radius * 0.65;
+        particleContext.fill();
+
+        particleContext.beginPath();
+        particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        particleContext.strokeStyle = "rgba(226, 231, 239, 0.28)";
+        particleContext.lineWidth = 0.6;
+        particleContext.stroke();
+
+        particleContext.beginPath();
+        particleContext.ellipse(
+          particle.x - particle.radius * 0.32,
+          particle.y - particle.radius * 0.38,
+          particle.radius * 0.16,
+          particle.radius * 0.23,
+          -0.55,
+          0,
+          Math.PI * 2
+        );
+        particleContext.fillStyle = "rgba(255, 255, 255, 0.48)";
+        particleContext.fill();
+      });
+
+      particleContext.shadowBlur = 0;
+
+      if (shouldMove) animationFrame = window.requestAnimationFrame(drawParticles);
+    };
+
+    const resizeParticleCanvas = () => {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      particleCanvas.width = Math.round(canvasWidth * pixelRatio);
+      particleCanvas.height = Math.round(canvasHeight * pixelRatio);
+      particleContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const particleCount = Math.max(22, Math.min(58, Math.round(canvasWidth / 22)));
+      particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * canvasWidth,
+        y: Math.random() * canvasHeight,
+        radius: Math.random() * 7 + 9,
+        speedX: (Math.random() - 0.5) * 0.35,
+        speedY: (Math.random() - 0.5) * 0.35
+      }));
+
+      window.cancelAnimationFrame(animationFrame);
+      drawParticles();
+    };
+
+    window.addEventListener("resize", resizeParticleCanvas, { passive: true });
+    document.addEventListener("visibilitychange", resizeParticleCanvas);
+    resizeParticleCanvas();
+  }
+}
+
 function applyTheme(theme) {
   root.dataset.theme = theme;
   const isLight = theme === "light";
@@ -73,6 +236,34 @@ document.querySelectorAll(".reveal").forEach((element, index) => {
   element.style.transitionDelay = `${Math.min((index % 4) * 60, 180)}ms`;
   revealObserver.observe(element);
 });
+
+const typewriterText = document.querySelector("#typewriter-text");
+
+if (typewriterText) {
+  const name = "Sherwin Cunanan";
+  let characterIndex = 0;
+  let isDeleting = false;
+
+  const updateName = () => {
+    typewriterText.textContent = name.slice(0, characterIndex);
+
+    if (!isDeleting && characterIndex < name.length) {
+      characterIndex += 1;
+      window.setTimeout(updateName, 130);
+    } else if (!isDeleting) {
+      isDeleting = true;
+      window.setTimeout(updateName, 1100);
+    } else if (characterIndex > 0) {
+      characterIndex -= 1;
+      window.setTimeout(updateName, 65);
+    } else {
+      isDeleting = false;
+      window.setTimeout(updateName, 350);
+    }
+  };
+
+  window.setTimeout(updateName, 350);
+}
 
 backToTop.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });

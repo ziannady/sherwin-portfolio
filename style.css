@@ -1,9 +1,12 @@
 :root {
   --bg: #070a10;
   --surface: #0d1119;
+  --surface-overlay: rgba(13, 17, 25, 0.86);
   --surface-2: #151a24;
   --text: #ffffff;
   --muted: #aeb5c2;
+  --cursor-ring: rgba(210, 220, 232, 0.56);
+  --cursor-hover: rgba(210, 220, 232, 0.07);
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
   --card: rgba(13, 17, 25, 0.88);
@@ -16,9 +19,12 @@
 [data-theme="light"] {
   --bg: #ffffff;
   --surface: #f2f2f2;
+  --surface-overlay: rgba(242, 242, 242, 0.86);
   --surface-2: #e8e8e8;
   --text: #111111;
   --muted: #656565;
+  --cursor-ring: rgba(30, 40, 52, 0.48);
+  --cursor-hover: rgba(20, 30, 40, 0.05);
   --line: rgba(0, 0, 0, 0.10);
   --line-strong: rgba(0, 0, 0, 0.18);
   --card: rgba(255, 255, 255, 0.92);
@@ -61,6 +67,79 @@ button { color: inherit; }
     linear-gradient(rgba(150, 170, 205, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(150, 170, 205, 0.08) 1px, transparent 1px);
   background-size: 96px 96px;
+}
+
+.nano-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+html[data-custom-cursor="true"] body,
+html[data-custom-cursor="true"] body * {
+  cursor: none !important;
+}
+
+html[data-custom-cursor="true"] body input,
+html[data-custom-cursor="true"] body textarea,
+html[data-custom-cursor="true"] body [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.custom-cursor.visible { opacity: 1; }
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%);
+}
+
+.custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--text);
+  box-shadow: 0 0 0 1px var(--bg);
+}
+
+.custom-cursor-ring {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--cursor-ring);
+  background: transparent;
+  transition: width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s ease, background 0.22s ease, transform 0.14s ease-out;
+}
+
+.custom-cursor.interactive .custom-cursor-ring {
+  width: 38px;
+  height: 38px;
+  border-color: var(--text);
+  background: var(--cursor-hover);
+}
+
+.custom-cursor.pressed .custom-cursor-ring {
+  width: 22px;
+  height: 22px;
+}
+
+main, .footer {
+  position: relative;
+  z-index: 1;
 }
 
 .container {
@@ -242,6 +321,7 @@ button { color: inherit; }
 }
 
 .hero h1 strong { display: block; color: var(--muted); font-weight: 700; }
+.typewriter-name { min-height: 1em; }
 
 .hero-role {
   margin: 24px 0 12px;
@@ -393,7 +473,7 @@ button { color: inherit; }
 .section-heading.centered { text-align: center; }
 .section-heading.centered .eyebrow { justify-content: center; }
 
-.about { background: var(--surface); }
+.about { background: var(--surface-overlay); }
 .about-grid {
   display: grid;
   grid-template-columns: 0.72fr 1.28fr;
@@ -503,7 +583,7 @@ button { color: inherit; }
 .skill-card p { margin: 0; color: var(--muted); font-size: 13px; }
 .skill-card:last-child { grid-column: span 1; }
 
-.projects { background: var(--surface); }
+.projects { background: var(--surface-overlay); }
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .project-card {
   --project-tint: rgba(65, 138, 200, 0.28);
@@ -660,7 +740,7 @@ button { color: inherit; }
 .form-button:disabled { cursor: wait; opacity: 0.7; transform: none; }
 .form-status { min-height: 18px; margin: 12px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
 
-.footer { border-top: 1px solid var(--line); background: var(--surface); }
+.footer { border-top: 1px solid var(--line); background: var(--surface-overlay); }
 .footer-grid { min-height: 128px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 30px; }
 .footer-brand { display: flex; align-items: center; gap: 12px; }
 .footer-brand > div { display: flex; flex-direction: column; }
