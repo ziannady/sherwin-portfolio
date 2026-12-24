@@ -936,6 +936,28 @@ html[data-custom-cursor="true"] .project-modal[open] * {
   border-color: rgba(255, 255, 255, 0.38);
 }
 
+.christmas-instagram-button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(205, 75, 75, 0.18);
+  color: #fff;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.christmas-instagram-button:hover {
+  transform: translateY(-3px);
+  background: rgba(205, 75, 75, 0.34);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
 .christmas-gift-button.opened span {
   animation: giftPop 0.55s ease;
 }
