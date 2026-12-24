@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171522"/>
+      <stop offset="1" stop-color="#2b2940"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <rect x="208" y="92" width="484" height="390" rx="18" fill="#191823" stroke="#77709b" stroke-width="3"/>
+  <text x="260" y="154" fill="#eeeafc" font-family="Arial" font-size="32" font-weight="700">Today's focus</text>
+  <g fill="none" stroke="#77709b" stroke-width="3">
+    <rect x="258" y="192" width="30" height="30" rx="7"/>
+    <rect x="258" y="264" width="30" height="30" rx="7"/>
+    <rect x="258" y="336" width="30" height="30" rx="7"/>
+  </g>
+  <g stroke="#514d68" stroke-width="12" stroke-linecap="round">
+    <path d="M316 207h300"/><path d="M316 279h246"/><path d="M316 351h278"/>
+  </g>
+  <path d="m263 278 9 9 17-21" fill="none" stroke="#b8addf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="535" fill="#d0cce2" font-family="Arial" font-size="23" text-anchor="middle" letter-spacing="5">FOCUS FLOW</text>
+</svg>

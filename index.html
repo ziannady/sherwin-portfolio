@@ -269,6 +269,44 @@
               <a class="project-link" href="#project-modal-4" data-project-modal="project-modal-4">View Project <span>↗</span></a>
             </div>
           </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumbnail">
+              <img src="assets/images/project5.svg" alt="Focus Flow daily planner preview">
+              <span class="project-number">05</span>
+              <a class="project-preview" href="#project-modal-5" aria-label="View Focus Flow details">View</a>
+            </div>
+            <div class="project-content">
+              <p class="project-type">Productivity Tool</p>
+              <h3>Focus Flow</h3>
+              <p>A simple daily planner that turns a busy day into a clear, manageable list of tasks.</p>
+              <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <ul class="project-highlights" aria-label="Focus Flow highlights">
+                <li>Add and complete tasks</li>
+                <li>Live progress count</li>
+              </ul>
+              <a class="project-link" href="#project-modal-5" data-project-modal="project-modal-5">View Project <span>↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumbnail">
+              <img src="assets/images/project6.svg" alt="Daily Mood check-in preview">
+              <span class="project-number">06</span>
+              <a class="project-preview" href="#project-modal-6" aria-label="View Daily Mood details">View</a>
+            </div>
+            <div class="project-content">
+              <p class="project-type">Interactive Experience</p>
+              <h3>Daily Mood</h3>
+              <p>A gentle mood check-in with thoughtful prompts to help make a moment for yourself.</p>
+              <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <ul class="project-highlights" aria-label="Daily Mood highlights">
+                <li>Four mood choices</li>
+                <li>Personalized prompt</li>
+              </ul>
+              <a class="project-link" href="#project-modal-6" data-project-modal="project-modal-6">View Project <span>↗</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -559,6 +597,98 @@
           <li>Warm Christmas-themed visual design</li>
           <li>Interactive love message reveal</li>
           <li>Responsive presentation for sharing</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technologies</h4>
+        <div class="tech-tags modal-tech-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-modal" id="project-modal-5">
+    <button class="modal-close" type="button" aria-label="Close project details">×</button>
+    <p class="project-type">Productivity Tool</p>
+    <h3>Focus Flow</h3>
+    <p>A lightweight daily planner demo. Add a task, check it off when it's done, and keep track of your progress.</p>
+
+    <div class="mini-project-demo focus-demo">
+      <div class="mini-project-demo-heading">
+        <span class="mini-project-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>today's focus</span>
+      </div>
+      <form class="focus-form" id="focus-form">
+        <label class="visually-hidden" for="focus-input">New task</label>
+        <input id="focus-input" name="task" type="text" maxlength="80" placeholder="What would you like to do?" required>
+        <button type="submit">Add task</button>
+      </form>
+      <ul class="focus-list" id="focus-list" aria-label="Today's tasks" aria-live="polite">
+        <li class="focus-task">
+          <label><input type="checkbox"><span>Plan my day</span></label>
+          <button type="button" aria-label="Remove Plan my day">×</button>
+        </li>
+        <li class="focus-task">
+          <label><input type="checkbox"><span>Take a little break</span></label>
+          <button type="button" aria-label="Remove Take a little break">×</button>
+        </li>
+      </ul>
+      <p class="focus-progress" id="focus-progress" role="status" aria-live="polite">0 of 2 tasks complete</p>
+    </div>
+
+    <div class="project-modal-details">
+      <div>
+        <h4>Key Features</h4>
+        <ul class="modal-feature-list">
+          <li>Add, complete, and remove tasks</li>
+          <li>Instant progress updates</li>
+          <li>Simple, responsive interface</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technologies</h4>
+        <div class="tech-tags modal-tech-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-modal" id="project-modal-6">
+    <button class="modal-close" type="button" aria-label="Close project details">×</button>
+    <p class="project-type">Interactive Experience</p>
+    <h3>Daily Mood</h3>
+    <p>A friendly check-in that invites you to notice how you feel and offers a small, kind prompt for the moment.</p>
+
+    <div class="mini-project-demo mood-demo">
+      <div class="mini-project-demo-heading">
+        <span class="mini-project-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>a moment for you</span>
+      </div>
+      <div class="mood-content">
+        <h4>How are you feeling today?</h4>
+        <div class="mood-options" role="group" aria-label="Choose how you feel">
+          <button type="button" data-mood="great" aria-pressed="false"><span aria-hidden="true">😊</span> Great</button>
+          <button type="button" data-mood="okay" aria-pressed="false"><span aria-hidden="true">🙂</span> Okay</button>
+          <button type="button" data-mood="low" aria-pressed="false"><span aria-hidden="true">😔</span> A little low</button>
+          <button type="button" data-mood="tired" aria-pressed="false"><span aria-hidden="true">😴</span> Tired</button>
+        </div>
+        <p class="mood-prompt" id="mood-prompt" role="status" aria-live="polite">Choose an option for a gentle reminder.</p>
+      </div>
+    </div>
+
+    <div class="project-modal-details">
+      <div>
+        <h4>Key Features</h4>
+        <ul class="modal-feature-list">
+          <li>Four simple mood check-in options</li>
+          <li>A supportive prompt for each choice</li>
+          <li>Accessible selection and status feedback</li>
         </ul>
       </div>
       <div>

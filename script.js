@@ -438,6 +438,80 @@ if (christmasGiftButton && christmasMessage) {
   });
 }
 
+const focusForm = document.querySelector("#focus-form");
+const focusInput = document.querySelector("#focus-input");
+const focusList = document.querySelector("#focus-list");
+const focusProgress = document.querySelector("#focus-progress");
+
+if (focusForm && focusInput && focusList && focusProgress) {
+  const updateFocusProgress = () => {
+    const tasks = focusList.querySelectorAll(".focus-task");
+    const completedTasks = focusList.querySelectorAll(".focus-task input:checked");
+    focusProgress.textContent = `${completedTasks.length} of ${tasks.length} tasks complete`;
+  };
+
+  focusForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const taskName = focusInput.value.trim();
+    if (!taskName) return;
+
+    const task = document.createElement("li");
+    task.className = "focus-task";
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    const name = document.createElement("span");
+    name.textContent = taskName;
+    label.append(checkbox, name);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.setAttribute("aria-label", `Remove ${taskName}`);
+    removeButton.textContent = "×";
+    task.append(label, removeButton);
+    focusList.append(task);
+    focusInput.value = "";
+    focusInput.focus();
+    updateFocusProgress();
+  });
+
+  focusList.addEventListener("change", (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.type === "checkbox") {
+      updateFocusProgress();
+    }
+  });
+
+  focusList.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const removeButton = event.target.closest("button");
+    if (removeButton) {
+      removeButton.closest(".focus-task")?.remove();
+      updateFocusProgress();
+    }
+  });
+
+  updateFocusProgress();
+}
+
+const moodPrompt = document.querySelector("#mood-prompt");
+const moodPrompts = {
+  great: "That's lovely. Take a moment to enjoy what is going well.",
+  okay: "You don't have to have it all figured out. One step at a time.",
+  low: "Be gentle with yourself. It's okay to ask someone you trust for support.",
+  tired: "Rest is productive too. If you can, give yourself a quiet moment."
+};
+
+if (moodPrompt) {
+  document.querySelectorAll("[data-mood]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-mood]").forEach((moodButton) => {
+        moodButton.setAttribute("aria-pressed", String(moodButton === button));
+      });
+      moodPrompt.textContent = moodPrompts[button.dataset.mood];
+    });
+  });
+}
+
 const bankingBalance = document.querySelector("#banking-balance");
 const bankingMessage = document.querySelector("#banking-message");
 let demoBalance = 10000;

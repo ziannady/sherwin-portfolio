@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#142321"/>
+      <stop offset="1" stop-color="#203936"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <rect x="185" y="100" width="530" height="380" rx="18" fill="#172725" stroke="#5c9189" stroke-width="3"/>
+  <text x="450" y="180" fill="#e0f0ed" font-family="Arial" font-size="30" text-anchor="middle">How are you feeling?</text>
+  <g font-family="Arial" font-size="48" text-anchor="middle">
+    <text x="282" y="290">😊</text><text x="394" y="290">🙂</text>
+    <text x="506" y="290">😔</text><text x="618" y="290">😴</text>
+  </g>
+  <g fill="none" stroke="#47736d" stroke-width="3">
+    <rect x="240" y="220" width="84" height="102" rx="12"/>
+    <rect x="352" y="220" width="84" height="102" rx="12"/>
+    <rect x="464" y="220" width="84" height="102" rx="12"/>
+    <rect x="576" y="220" width="84" height="102" rx="12"/>
+  </g>
+  <rect x="285" y="365" width="330" height="10" rx="5" fill="#47736d" opacity=".7"/>
+  <rect x="350" y="392" width="200" height="10" rx="5" fill="#47736d" opacity=".45"/>
+  <text x="450" y="535" fill="#c4dcd7" font-family="Arial" font-size="23" text-anchor="middle" letter-spacing="5">DAILY MOOD</text>
+</svg>
