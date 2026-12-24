@@ -433,8 +433,8 @@ if (christmasGiftButton && christmasMessage) {
     void christmasGiftButton.offsetWidth;
     christmasGiftButton.classList.add("opened");
     christmasMessage.textContent =
-      "My greatest gift this Christmas is having you in my life. Thank you for your love, patience, and the happiness you bring. I love you more than words can say.";
-    christmasGiftButton.innerHTML = "<span aria-hidden=\"true\">❤️</span> Merry Christmas, mahal";
+      "My greatest gift this Christmas is having you in my life. Thank you for your love, patience, and the happiness you bring. I love you more than words can say, asawa.";
+    christmasGiftButton.innerHTML = "<span aria-hidden=\"true\">❤️</span> Merry Christmas, asawa";
   });
 }
 
