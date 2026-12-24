@@ -424,6 +424,20 @@ miniCalculator.addEventListener("submit", (event) => {
   calculatorResult.textContent = `Result: ${Number(result.toPrecision(10))}`;
 });
 
+const christmasGiftButton = document.querySelector("#christmas-gift-button");
+const christmasMessage = document.querySelector("#christmas-message");
+
+if (christmasGiftButton && christmasMessage) {
+  christmasGiftButton.addEventListener("click", () => {
+    christmasGiftButton.classList.remove("opened");
+    void christmasGiftButton.offsetWidth;
+    christmasGiftButton.classList.add("opened");
+    christmasMessage.textContent =
+      "My greatest gift this Christmas is having you in my life. Thank you for your love, patience, and the happiness you bring. I love you more than words can say.";
+    christmasGiftButton.innerHTML = "<span aria-hidden=\"true\">❤️</span> Merry Christmas, mahal";
+  });
+}
+
 const bankingBalance = document.querySelector("#banking-balance");
 const bankingMessage = document.querySelector("#banking-message");
 let demoBalance = 10000;
